@@ -346,6 +346,9 @@ function doPost(e) {
  *       → { status: 'ok', customers: [...], feedback: [...] }
  *   ?action=addCustomer&pin=1234&name=…&email=…&service=…&phone=…
  *       → { status: 'ok' }
+ *   ?action=updatePhone&pin=1234&row=3&phone=9876543210
+ *       → { status: 'ok', phone: '919876543210' }
+ *       (writes Column I on an existing customer who had no number)
  *   (no action)
  *       → health check JSON
  *
@@ -407,6 +410,34 @@ function doGet(e) {
       return jsonResponse_({ status: 'ok', message: 'Customer added.', phone: phone });
     }
 
+    if (action === 'updatePhone') {
+      if (!isValidPin_(params.pin)) return unauthorized_();
+
+      const row = parseInt(params.row, 10);
+      const phone = normalizePhone_(params.phone || params.whatsapp || '');
+
+      if (!row || row < 2) {
+        return jsonResponse_({ status: 'error', message: 'Invalid row.' }, 400);
+      }
+      if (phone.length < 10 || phone.length > 15) {
+        return jsonResponse_({ status: 'error', message: 'Invalid phone number.' }, 400);
+      }
+
+      const ss = getSpreadsheet_();
+      const sheet = ss.getSheetByName(CONFIG.CUSTOMERS_SHEET);
+      if (!sheet) {
+        return jsonResponse_({ status: 'error', message: 'Customers sheet not found.' }, 500);
+      }
+      if (row > sheet.getLastRow()) {
+        return jsonResponse_({ status: 'error', message: 'Row ' + row + ' does not exist.' }, 400);
+      }
+
+      sheet.getRange(row, CONFIG.COL.PHONE).setValue(phone);
+
+      Logger.log('Portal phone update: row ' + row + ' → ' + phone);
+      return jsonResponse_({ status: 'ok', phone: phone });
+    }
+
     // No action → health check.
     return jsonResponse_({
       status: 'ok',
@@ -415,7 +446,7 @@ function doGet(e) {
       version: '2.0.0',
       timestamp: new Date().toISOString(),
       sheets: [CONFIG.CUSTOMERS_SHEET, CONFIG.FEEDBACK_SHEET],
-      actions: ['dashboard', 'addCustomer'],
+      actions: ['dashboard', 'addCustomer', 'updatePhone'],
     });
   } catch (err) {
     Logger.log('doGet ERROR: ' + err.message + '\n' + (err.stack || ''));

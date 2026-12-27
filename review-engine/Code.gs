@@ -397,7 +397,7 @@ function doGet(e) {
         return jsonResponse_({ status: 'error', message: 'Customers sheet not found.' }, 500);
       }
 
-      // [name, email, service, now, 0, '', 'Pending', '', phone]
+            // [name, email, service, now, 0, '', 'Pending', '', phone]
       sheet.appendRow([
         name,
         email,
@@ -410,9 +410,14 @@ function doGet(e) {
         phone,
       ]);
 
+      const newRow = sheet.getLastRow();
+      const waFormula = '=IF(I' + newRow + '="","",HYPERLINK("https://wa.me"&CHAR(47)&I' + newRow + '&"?text="&ENCODEURL("Hi *"&A' + newRow + '&"*,"&CHAR(10)&CHAR(10)&"Thank you for visiting *' + CONFIG.BUSINESS_NAME + '*!"&CHAR(10)&CHAR(10)&"How was your experience with us? Tap a star below (takes just 15 seconds):"&CHAR(10)&"-> ' + CONFIG.RATE_PAGE_URL + '?name="&ENCODEURL(A' + newRow + ')&"&email="&ENCODEURL(B' + newRow + ')),"📲 Send WhatsApp"))';
+      sheet.getRange(newRow, CONFIG.COL.WHATSAPP_ACTION).setFormula(waFormula);
+
       Logger.log('Portal check-in: ' + name + ' (' + phone + ')');
       return jsonResponse_({ status: 'ok', message: 'Customer added.', phone: phone });
     }
+
 
     if (action === 'updatePhone') {
       if (!isValidPin_(params.pin)) return unauthorized_();

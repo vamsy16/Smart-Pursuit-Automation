@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Rate Your Experience — Smart Pursuit</title>
+  <meta name="description" content="How was your experience with Smart Pursuit? Rate us in 30 seconds." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .star-btn { transition: transform .12s ease, color .12s ease; -webkit-tap-highlight-color: transparent; }
+    .star-btn:active { transform: scale(.88); }
+    .star-btn:focus-visible { outline: 3px solid #f59e0b; outline-offset: 3px; border-radius: 12px; }
+    @keyframes popIn { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    .pop-in { animation: popIn .35s cubic-bezier(.22,1,.36,1) both; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    .fade-in { animation: fadeIn .3s ease both; }
+    @keyframes shake { 0%,100% { transform: translateX(0); } 20% { transform: translateX(-6px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(4px); } }
+    .shake { animation: shake .4s ease; }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-amber-50 via-white to-slate-50 min-h-screen text-slate-800 antialiased">
+
+  <!-- ══════════════ HEADER ══════════════ -->
+  <header class="w-full max-w-md mx-auto px-5 pt-10 pb-2 text-center">
+    <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-amber-400 shadow-lg shadow-amber-200 mb-4">
+      <span class="text-2xl" aria-hidden="true">⭐</span>
+    </div>
+    <h1 class="text-2xl font-extrabold tracking-tight text-slate-900">Smart Pursuit</h1>
+    <p class="text-sm text-slate-500 mt-1">We help local businesses grow with smart automation.</p>
+  </header>
+
+  <main class="w-full max-w-md mx-auto px-5 pb-16">
+
+    <!-- ══════════════ STEP 1 · STAR RATING ══════════════ -->
+    <section id="rating-card" class="pop-in bg-white rounded-3xl shadow-xl shadow-slate-200/60 border border-slate-100 mt-6 p-6 sm:p-8">
+      <h2 id="greeting" class="text-xl font-bold text-center text-slate-900">How was your experience?</h2>
+      <p class="text-sm text-slate-500 text-center mt-2">Tap a star to rate us. It takes less than 30 seconds.</p>
+
+      <!-- Stars -->
+      <div id="stars" class="flex items-center justify-center gap-1.5 mt-7" role="radiogroup" aria-label="Star rating">
+        <!-- Stars are injected by JS -->
+      </div>
+
+      <!-- Dynamic label under stars -->
+      <p id="rating-label" class="text-center text-sm font-semibold text-amber-600 h-6 mt-3" aria-live="polite"></p>
+
+      <!-- 4–5 star panel (hidden until selected) -->
+      <div id="positive-panel" class="hidden fade-in mt-4 text-center">
+        <div class="bg-green-50 border border-green-100 rounded-2xl p-5">
+          <p class="text-3xl mb-2" aria-hidden="true">🙏</p>
+          <p class="font-bold text-slate-900">Thank you so much!</p>
+          <p class="text-sm text-slate-600 mt-1">Would you mind sharing this on Google? It means the world to our small team.</p>
+          <a id="google-review-btn" href="#" target="_blank" rel="noopener noreferrer"
+             class="mt-4 inline-flex items-center justify-center gap-2 w-full bg-slate-900 hover:bg-slate-800 active:scale-[.98] text-white font-bold py-3.5 px-6 rounded-full transition shadow-lg shadow-slate-300">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.26 6.6.57-5 4.36 1.5 6.45L12 16.9 5.99 19.64 7.5 13.19l-5-4.36 6.6-.57L12 2z"/></svg>
+            Leave a Google Review
+          </a>
+          <p class="text-xs text-slate-400 mt-3">You'll be redirected to Google in a moment…</p>
+        </div>
+      </div>
+
+      <!-- 1–3 star panel (hidden until selected) -->
+      <div id="feedback-panel" class="hidden fade-in mt-4">
+        <div class="bg-amber-50 border border-amber-100 rounded-2xl p-5">
+          <p class="text-3xl mb-2 text-center" aria-hidden="true">💬</p>
+          <p class="font-bold text-slate-900 text-center">We're sorry to hear that.</p>
+          <p class="text-sm text-slate-600 text-center mt-1">Tell us what went wrong — privately. We'll make it right, no public review needed.</p>
+
+          <form id="feedback-form" class="mt-5 space-y-3" novalidate>
+            <div>
+              <label for="fb-name" class="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-1.5">Your name</label>
+              <input id="fb-name" name="customer_name" type="text" autocomplete="name" placeholder="e.g. Priya Sharma"
+                class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-base placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition" />
+            </div>
+            <div>
+              <label for="fb-email" class="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-1.5">Email <span class="text-red-500">*</span></label>
+              <input id="fb-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required
+                class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-base placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition" />
+            </div>
+            <div>
+              <label for="fb-message" class="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-1.5">What could we do better? <span class="text-red-500">*</span></label>
+              <textarea id="fb-message" name="feedback_message" rows="4" placeholder="Tell us what happened…" required
+                class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-base placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition resize-none"></textarea>
+            </div>
+            <p id="form-error" class="hidden text-sm text-red-600 font-medium" role="alert"></p>
+            <button id="submit-btn" type="submit"
+              class="w-full bg-amber-500 hover:bg-amber-600 active:scale-[.98] text-white font-bold py-3.5 px-6 rounded-full transition shadow-lg shadow-amber-200 disabled:opacity-60 disabled:cursor-not-allowed">
+              Send Private Feedback
+            </button>
+            <p class="text-xs text-slate-400 text-center">Only our team sees this. It never goes to Google.</p>
+          </form>
+        </div>
+      </div>
+
+      <!-- Success state (after feedback submitted) -->
+      <div id="success-panel" class="hidden fade-in mt-4 text-center">
+        <div class="bg-green-50 border border-green-100 rounded-2xl p-6">
+          <p class="text-4xl mb-3" aria-hidden="true">✅</p>
+          <p class="font-bold text-slate-900 text-lg">Thank you for telling us.</p>
+          <p class="text-sm text-slate-600 mt-2">Our team has been alerted and will reach out shortly to make things right.</p>
+          <p class="text-xs text-slate-400 mt-4">We appreciate you giving us the chance to fix it.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust footer -->
+    <p class="text-center text-xs text-slate-400 mt-6 leading-relaxed">
+      Your feedback goes directly to our team.<br />
+      4–5 stars → Google review &nbsp;·&nbsp; 1–3 stars → private, never public.
+    </p>
+  </main>
+
+  <script>
+    /* ══════════════════════════════════════════════════════════
+       CONFIG — edit these two values before going live
+       ══════════════════════════════════════════════════════════ */
+    const GOOGLE_REVIEW_LINK = 'https://g.page/r/YOUR_GOOGLE_REVIEW_LINK';
+    const APPS_SCRIPT_WEBHOOK_URL = 'https://script.google.com/macros/s/YOUR_WEB_APP_ID/exec';
+
+    /* ── URL params (prefilled by Code.gs email link) ── */
+    const params = new URLSearchParams(window.location.search);
+    const prefillName = params.get('name') || '';
+    const prefillEmail = params.get('email') || '';
+
+    if (prefillName) {
+      document.getElementById('greeting').textContent =
+        'Hi ' + prefillName.split(' ')[0] + ', how was your experience?';
+    }
+    document.getElementById('fb-name').value = prefillName;
+    document.getElementById('fb-email').value = prefillEmail;
+
+    /* ── Star widget ── */
+    const LABELS = { 1: 'Poor 😞', 2: 'Fair 🙁', 3: 'Okay 😐', 4: 'Good 🙂', 5: 'Excellent 🤩' };
+    const starsEl = document.getElementById('stars');
+    const labelEl = document.getElementById('rating-label');
+    const positivePanel = document.getElementById('positive-panel');
+    const feedbackPanel = document.getElementById('feedback-panel');
+    const successPanel = document.getElementById('success-panel');
+    const googleBtn = document.getElementById('google-review-btn');
+    googleBtn.href = GOOGLE_REVIEW_LINK;
+
+    let selectedRating = 0;
+    let submitted = false;
+
+    // Build 5 star buttons (SVG, large tap targets for mobile).
+    for (let i = 1; i <= 5; i++) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'star-btn p-1.5 text-slate-300';
+      btn.dataset.rating = i;
+      btn.setAttribute('role', 'radio');
+      btn.setAttribute('aria-checked', 'false');
+      btn.setAttribute('aria-label', i + ' star' + (i > 1 ? 's' : ''));
+      btn.innerHTML =
+        '<svg class="w-11 h-11 sm:w-12 sm:h-12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' +
+        '<path d="M12 2l2.9 6.26 6.6.57-5 4.36 1.5 6.45L12 16.9 5.99 19.64 7.5 13.19l-5-4.36 6.6-.57L12 2z"/></svg>';
+      btn.addEventListener('click', () => selectRating(i));
+      btn.addEventListener('mouseenter', () => paintStars(i));
+      btn.addEventListener('mouseleave', () => paintStars(selectedRating));
+      btn.addEventListener('focus', () => paintStars(i));
+      btn.addEventListener('blur', () => paintStars(selectedRating));
+      starsEl.appendChild(btn);
+    }
+
+    function paintStars(upTo) {
+      starsEl.querySelectorAll('.star-btn').forEach((btn) => {
+        const r = parseInt(btn.dataset.rating, 10);
+        btn.classList.toggle('text-amber-400', r <= upTo);
+        btn.classList.toggle('text-slate-300', r > upTo);
+        btn.setAttribute('aria-checked', r === selectedRating ? 'true' : 'false');
+      });
+      labelEl.textContent = upTo ? LABELS[upTo] : '';
+    }
+
+    function selectRating(rating) {
+      if (submitted) return;
+      selectedRating = rating;
+      paintStars(rating);
+
+      positivePanel.classList.add('hidden');
+      feedbackPanel.classList.add('hidden');
+
+      if (rating >= 4) {
+        // 4–5 stars → thank + redirect to Google.
+        positivePanel.classList.remove('hidden');
+        // Auto-redirect after a short beat so the thank-you is seen.
+        setTimeout(() => { window.location.href = GOOGLE_REVIEW_LINK; }, 2500);
+      } else {
+        // 1–3 stars → private feedback form.
+        feedbackPanel.classList.remove('hidden');
+        setTimeout(() => document.getElementById('fb-message').focus({ preventScroll: true }), 150);
+      }
+    }
+
+    /* ── Private feedback submission → Apps Script webhook ── */
+    const form = document.getElementById('feedback-form');
+    const submitBtn = document.getElementById('submit-btn');
+    const errorEl = document.getElementById('form-error');
+
+    function showError(msg) {
+      errorEl.textContent = msg;
+      errorEl.classList.remove('hidden');
+      form.classList.remove('shake');
+      void form.offsetWidth; // restart shake animation
+      form.classList.add('shake');
+    }
+    function hideError() { errorEl.classList.add('hidden'); }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      hideError();
+
+      const name = document.getElementById('fb-name').value.trim();
+      const email = document.getElementById('fb-email').value.trim();
+      const message = document.getElementById('fb-message').value.trim();
+
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showError('Please enter a valid email so we can follow up.');
+        return;
+      }
+      if (!message) {
+        showError('Please tell us what happened so we can help.');
+        return;
+      }
+      if (!APPS_SCRIPT_WEBHOOK_URL || APPS_SCRIPT_WEBHOOK_URL.includes('YOUR_WEB_APP_ID')) {
+        showError('Feedback is not configured yet. Please contact us directly.');
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending…';
+
+      // Apps Script Web Apps don't support CORS preflight, so we send
+      // form-encoded data with no-cors (the standard pattern).
+      const body = new URLSearchParams({
+        customer_name: name,
+        email: email,
+        star_rating: String(selectedRating),
+        feedback_message: message,
+      });
+
+      try {
+        await fetch(APPS_SCRIPT_WEBHOOK_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: body.toString(),
+        });
+        // no-cors responses are opaque — success is assumed if no throw.
+        submitted = true;
+        feedbackPanel.classList.add('hidden');
+        successPanel.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } catch (err) {
+        showError('Something went wrong. Please try again or email us directly.');
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Send Private Feedback';
+      }
+    });
+  </script>
+</body>
+</html>

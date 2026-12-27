@@ -453,7 +453,7 @@ def slide_title(c):
         F_MED, 15.5, CREAM)
 
     txt(c, M, y + 58,
-        "Built for clinics, salons, auto repair centres, hostels and restaurants — in Bengaluru and beyond.",
+        "Built for local and service businesses of every kind — any industry, any team size.",
         F_REG, 10.5, MUTED)
 
     # presenter pill
@@ -892,29 +892,32 @@ def slide_cta(c):
     rule(c, M, 62, 3, 12, GOLD)
     txt(c, M + 12, 62, "08 · ZERO-RISK FREE PILOT", F_BOLD, 8.5, GOLD, tracking=1.7)
 
-    txt(c, M, 86, "Try It Live in Your Business for 7 Days", F_XB,
-        fit("Try It Live in Your Business for 7 Days", F_XB, 30, CW), WHITE)
-    txt(c, M, 122, "— Pay ₹0 Until You See Results", F_XB,
-        fit("— Pay ₹0 Until You See Results", F_XB, 30, CW), GOLD)
-    txt(c, M, 160, "Three steps. No contract. If the reviews don't move, you don't pay.",
-        F_REG, 11, MUTED)
+    h1 = "Experience It Live at Your Front Desk"
+    txt(c, M, 86, h1, F_XB, fit(h1, F_XB, 30, CW), WHITE)
+    txt(c, M, 122, "— 7-Day Free Pilot", F_XB, 30, GOLD)
 
-    top, h = 230, 116
+    sub = ("We brand the portal, QR standee, and 3-touch review engine for your business "
+           "in 24 hours. Test it with real customers for 7 days—only pay ₹14,999 ($299) "
+           "once your team sees how effortlessly it runs.")
+    sub_end = para(c, M, 158, sub, F_REG, 10.6, MUTED, maxw=CW - 30, leading=15.6)
+
+    top = max(sub_end + 14, 208)
+    h = 124
     gap = 20
     cw = (CW - gap * 2) / 3
     steps = [
-        ("DAY 1", "15-minute setup",
-         "We configure your portal, QR standee and follow-up emails while you watch."),
-        ("DAYS 2–7", "Test with real customers",
-         "Your next walk-ins get the full 3-channel ask. Watch the reviews land."),
-        ("DAY 7", "Keep it forever",
-         "Happy with the numbers? Pay the one-time setup. If not, walk away."),
+        ("DAY 1", "15-min custom setup",
+         "We brand the portal, QR standee and review engine around your business."),
+        ("DAYS 2–7", "Test live with your customers",
+         "Send the 3-channel ask to real customers and watch the reviews land."),
+        ("DAY 7", "Keep it forever for a one-time ₹14,999 ($299)",
+         "No recurring software fee — the engine and all your data stay yours."),
     ]
 
     # connectors first, so the cards cover the parts that run underneath
     for i in range(2):
         x = M + i * (cw + gap)
-        hline(c, x + cw + 5, x + cw + gap - 5, top + 20, LINE, 1.0, dash=(2, 2))
+        hline(c, x + cw + 5, x + cw + gap - 5, top + 19, LINE, 1.0, dash=(2, 2))
 
     for i, (kicker, title, body) in enumerate(steps):
         x = M + i * (cw + gap)
@@ -922,27 +925,26 @@ def slide_cta(c):
              GOLD if i == 2 else LINE, 10, 1.2 if i == 2 else 1.0)
 
         c.setFillColor(GOLD)
-        c.circle(x + 26, H_ - top - 20, 4.4, stroke=0, fill=1)
+        c.circle(x + 26, H_ - top - 19, 4.4, stroke=0, fill=1)
         c.setFillColor(CARD_2 if i == 2 else CARD)
-        c.circle(x + 26, H_ - top - 20, 2.1, stroke=0, fill=1)
+        c.circle(x + 26, H_ - top - 19, 2.1, stroke=0, fill=1)
 
-        txt(c, x + 38, top + 15, kicker, F_BOLD, 8.2, GOLD, tracking=1.4)
-        txt(c, x + 20, top + 38, title, F_XB, 13, WHITE)
-        para(c, x + 20, top + 62, body, F_REG, 9.5, MUTED, maxw=cw - 40, leading=15.0)
+        txt(c, x + 38, top + 14, kicker, F_BOLD, 8.2, GOLD, tracking=1.4)
+        ty = para(c, x + 20, top + 36, title, F_XB, 12.5, WHITE, maxw=cw - 40, leading=16)
+        para(c, x + 20, max(ty + 6, top + 74), body, F_REG, 9.3, MUTED,
+             maxw=cw - 40, leading=13.4)
 
     cy = top + h + 28
     card(c, M, cy, CW, 66, CARD, GOLD, 12, 1.0)
-    icon_badge(c, M + 16, cy + 14, 38, icon_pin, GOLD, 19, 10)
+    icon_badge(c, M + 16, cy + 14, 38, icon_chat, GOLD, 19, 10)
 
-    txt(c, M + 68, cy + 15, "Vamsi · Smart Pursuit Automation · Brookefield, Bengaluru",
+    txt(c, M + 68, cy + 15, "Vamsi · Smart Pursuit Automation · Live Demo & Custom Setup",
         F_MED, 12, WHITE)
     txt(c, M + 68, cy + 35,
-        "Live demo ready — bring one happy customer and we'll send the request in front of you.",
+        "Custom setup for any customer-facing business — live in 24 hours.",
         F_REG, 9.2, MUTED)
 
     footer(c, 8)
-
-
 
 # ═════════════════════════════════════════════════════════════
 # PDF assembly
@@ -1094,6 +1096,9 @@ def build_pptx(path=PPTX_PATH):
             rect(s, cx - 9, cy - 6.5, 18, 13, None, colour, 1.4, radius=1.6)
             line(s, cx - 8.6, cy - 5.8, cx, cy + 0.6, colour, 1.4)
             line(s, cx, cy + 0.6, cx + 8.6, cy - 5.8, colour, 1.4)
+        elif kind == "chat":
+            rect(s, cx - 9, cy - 7.5, 18, 13.5, None, colour, 1.4, radius=5)
+            rect(s, cx - 1.7, cy - 1.7, 3.4, 3.4, colour, radius=1.7)
         elif kind == "pin":
             pin = s.shapes.add_shape(MSO_SHAPE.OVAL, E(cx - 7), E(cy - 7), E(14), E(14))
             pin.fill.background()
@@ -1132,7 +1137,7 @@ def build_pptx(path=PPTX_PATH):
          "The 3-Channel Google Maps Growth & Reputation Shield for Local Businesses",
          size=15.5, colour=WHITE_H, bold=True)
     text(s, 64, 338, 800, 16,
-         "Built for clinics, salons, auto repair centres, hostels and restaurants — in Bengaluru and beyond.",
+         "Built for local and service businesses of every kind — any industry, any team size.",
          size=10.5, colour=MUTED_H)
     pill(s, 64, 434, 296, 30, CARD_H, GOLD_H, 1.0)
     rect(s, 78, 447, 6, 6, fill=GOLD_H, radius=3)
@@ -1396,41 +1401,44 @@ def build_pptx(path=PPTX_PATH):
     s = slide()
     rect(s, 64, 62, 3, 12, fill=GOLD_H)
     text(s, 76, 61, 560, 12, "08 · ZERO-RISK FREE PILOT", size=8.5, colour=GOLD_H, bold=True)
-    text(s, 64, 86, 832, 36, "Try It Live in Your Business for 7 Days", size=30, colour=WHITE_H, bold=True)
-    text(s, 64, 122, 832, 36, "— Pay ₹0 Until You See Results", size=30, colour=GOLD_H, bold=True)
-    text(s, 64, 162, 800, 16, "Three steps. No contract. If the reviews don't move, you don't pay.",
-         size=11, colour=MUTED_H)
+    text(s, 64, 86, 832, 36, "Experience It Live at Your Front Desk", size=28, colour=WHITE_H, bold=True)
+    text(s, 64, 122, 832, 36, "— 7-Day Free Pilot", size=28, colour=GOLD_H, bold=True)
+    text(s, 64, 158, 802, 46,
+         "We brand the portal, QR standee, and 3-touch review engine for your business in 24 hours. "
+         "Test it with real customers for 7 days—only pay ₹14,999 ($299) once your team sees how "
+         "effortlessly it runs.",
+         size=10.6, colour=MUTED_H, leading=1.45)
 
-    top, h, gap = 230, 116, 20
+    top, h, gap = 208, 124, 20
     cw = (832 - gap * 2) / 3
     steps = [
-        ("DAY 1", "15-minute setup",
-         "We configure your portal, QR standee and follow-up emails while you watch."),
-        ("DAYS 2–7", "Test with real customers",
-         "Your next walk-ins get the full 3-channel ask. Watch the reviews land."),
-        ("DAY 7", "Keep it forever",
-         "Happy with the numbers? Pay the one-time setup. If not, walk away."),
+        ("DAY 1", "15-min custom setup",
+         "We brand the portal, QR standee and review engine around your business."),
+        ("DAYS 2–7", "Test live with your customers",
+         "Send the 3-channel ask to real customers and watch the reviews land."),
+        ("DAY 7", "Keep it forever for a one-time ₹14,999 ($299)",
+         "No recurring software fee — the engine and all your data stay yours."),
     ]
     for i in range(2):
         x = 64 + i * (cw + gap)
-        line(s, x + cw + 5, top + 20, x + cw + gap - 5, top + 20, LINE_H, 1.0)
+        line(s, x + cw + 5, top + 19, x + cw + gap - 5, top + 19, LINE_H, 1.0)
     for i, (kicker, title, body) in enumerate(steps):
         x = 64 + i * (cw + gap)
         rect(s, x, top, cw, h, CARD2_H if i == 2 else CARD_H,
              GOLD_H if i == 2 else LINE_H, 1.2 if i == 2 else 1.0, radius=10)
-        rect(s, x + 21.6, top + 15.6, 8.8, 8.8, fill=GOLD_H, radius=4.4)
-        rect(s, x + 24.2, top + 18.2, 3.6, 3.6, fill=(CARD2_H if i == 2 else CARD_H), radius=1.8)
-        text(s, x + 38, top + 14, cw - 56, 12, kicker, size=8.2, colour=GOLD_H, bold=True)
-        text(s, x + 20, top + 38, cw - 40, 18, title, size=13, colour=WHITE_H, bold=True)
-        text(s, x + 20, top + 62, cw - 40, 44, body, size=9.5, colour=MUTED_H, leading=1.34)
+        rect(s, x + 21.6, top + 14.6, 8.8, 8.8, fill=GOLD_H, radius=4.4)
+        rect(s, x + 24.2, top + 17.2, 3.6, 3.6, fill=(CARD2_H if i == 2 else CARD_H), radius=1.8)
+        text(s, x + 38, top + 13, cw - 56, 12, kicker, size=8.2, colour=GOLD_H, bold=True)
+        text(s, x + 20, top + 36, cw - 40, 34, title, size=12.5, colour=WHITE_H, bold=True, leading=1.24)
+        text(s, x + 20, top + 74, cw - 40, 40, body, size=9.3, colour=MUTED_H, leading=1.40)
 
-    cy = top + h + 28
+    cy = top + h + 24
     rect(s, 64, cy, 832, 66, CARD_H, GOLD_H, 1, radius=12)
-    badge(s, 80, cy + 14, 38, "pin", GOLD_H)
-    text(s, 132, cy + 15, 700, 16, "Vamsi · Smart Pursuit Automation · Brookefield, Bengaluru",
+    badge(s, 80, cy + 14, 38, "chat", GOLD_H)
+    text(s, 132, cy + 15, 700, 16, "Vamsi · Smart Pursuit Automation · Live Demo & Custom Setup",
          size=12, colour=WHITE_H, bold=True)
     text(s, 132, cy + 36, 700, 14,
-         "Live demo ready — bring one happy customer and we'll send the request in front of you.",
+         "Custom setup for any customer-facing business — live in 24 hours.",
          size=9.2, colour=MUTED_H)
     footer(s, 8)
 

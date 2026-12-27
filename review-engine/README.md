@@ -1,5 +1,11 @@
 # Automated Google Review & Reputation Engine
 
+> **Full documentation:** [`docs/TECHNICAL_DOCUMENTATION.md`](../docs/TECHNICAL_DOCUMENTATION.md)
+> (and [`TECHNICAL_DOCUMENTATION.pdf`](../docs/TECHNICAL_DOCUMENTATION.pdf)) — architecture,
+> complete API reference, sheet schema, the 10-minute onboarding runbook, the trial/handover
+> protocol, quotas and a troubleshooting matrix. This README is the quick start; that manual is
+> the reference.
+
 Automatically email customers **2 hours after their visit** and route their rating:
 
 - **4–5 stars** → redirected to your public Google review page

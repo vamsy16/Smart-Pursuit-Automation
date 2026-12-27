@@ -24,10 +24,3 @@ Automatically email customers 2 hours after their visit and route their rating:
 4. Add customers to the `Customers` tab — the hourly script emails them 2h after `Visit_Timestamp`.
 
 See [`review-engine/README.md`](./review-engine/README.md) for full setup, testing, and troubleshooting.
-
-## Sales deck
-
-[`sales/Google_Review_Engine_Pitch_Deck.pdf`](./sales/Google_Review_Engine_Pitch_Deck.pdf) — 8-slide executive pitch
-(16:9, vector, print-ready) plus an editable
-[`.pptx`](./sales/Google_Review_Engine_Pitch_Deck.pptx). Both are generated from
-[`sales/build_deck.py`](./sales/build_deck.py); see [`sales/README.md`](./sales/README.md).

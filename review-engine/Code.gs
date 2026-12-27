@@ -48,7 +48,7 @@
  * Private_Feedback!A1:E1
  *   Timestamp | Customer_Name | Email | Star_Rating | Feedback_Message
  *
- * @author Smart Pursuit Automation
+ * @author Pydimamba Reading Hall
  * @version 2.0.0
  */
 
@@ -73,8 +73,8 @@ const CONFIG = {
   // Owner alert inbox (1–3 star complaints + "we recovered this customer").
   OWNER_EMAIL: 'smartpursuit3@gmail.com',
 
-  BUSINESS_NAME: 'Pydimamba Reading Hall & Ladies Hostel',
-  BUSINESS_TAGLINE: 'A quiet place to study. A safe place to stay.',
+  BUSINESS_NAME: 'Pydimamba Reading Hall',
+  BUSINESS_TAGLINE: 'A quiet, disciplined space to focus & succeed.',
 
   // Front-desk portal PIN (client sends it as `pin` on every portal call).
   PORTAL_PIN: '1234',

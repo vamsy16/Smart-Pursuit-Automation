@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Generate the Open Graph social preview banner for the Smart Pursuit
+Generate the Open Graph social preview banner for the Pydimamba Reading Hall
 review page.
 
 Output: review-engine/og-banner.png  (1200x630, RGB, PNG)
@@ -10,7 +10,7 @@ Design
   • warm amber -> white vertical gradient background
   • 5 large gold stars centred near the top (with a soft drop shadow)
   • bold dark-slate headline: "Rate Your Experience in 15 Seconds"
-  • subtext: "Smart Pursuit · Quick Customer Feedback"
+  • subtext: "Pydimamba Reading Hall · Quick Customer Feedback"
 
 Everything is rendered at 2x and downsampled with LANCZOS, which keeps the
 type and star edges crisp at the final 1200x630 size.
@@ -60,7 +60,7 @@ AMBER_ACCENT = (245, 158, 11)    # #F59E0B  divider
 # Copy
 # ─────────────────────────────────────────────────────────────
 HEADLINE_LINES = ("Rate Your Experience", "in 15 Seconds")
-SUBTEXT = "Smart Pursuit · Quick Customer Feedback"
+SUBTEXT = "Pydimamba Reading Hall · Quick Customer Feedback"
 
 # ─────────────────────────────────────────────────────────────
 # Layout (values are in final 1200x630 pixel space)

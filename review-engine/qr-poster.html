@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Desk QR Poster — Rate Us in 15 Seconds | Smart Pursuit</title>
+<meta name="description" content="Printable A5 table-tent QR poster that sends walk-in customers straight to your review page." />
+
+<!-- Tailwind CSS (CDN) -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- QRCode.js (CDN) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+<style>
+  /* ══════════════════════════════════════════════════════════
+     A5 LANDSCAPE — table tent (front + back, folds at centre)
+     210mm × 148mm  ·  2 panels of 105mm × 148mm
+     ══════════════════════════════════════════════════════════ */
+  :root {
+    --ink: #0f172a;
+    --amber: #f59e0b;
+    --amber-dark: #b45309;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    margin: 0;
+  }
+
+  /* ── Screen shell ── */
+  .screen-shell {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    padding: 28px 12px 56px;
+    background: radial-gradient(circle at 50% 0%, #f8fafc 0%, #e2e8f0 60%, #cbd5e1 100%);
+  }
+
+  .screen-hint {
+    font-size: 12px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: #64748b;
+  }
+
+  /* ── The poster (exact A5 landscape) ── */
+  .poster {
+    position: relative;
+    width: 210mm;
+    height: 148mm;
+    display: flex;
+    background: #ffffff;
+    color: var(--ink);
+    border-radius: 3mm;
+    overflow: hidden;
+    box-shadow: 0 26px 60px -18px rgba(15, 23, 42, .45), 0 0 0 1px rgba(15, 23, 42, .06);
+  }
+
+  .panel {
+    width: 105mm;
+    height: 148mm;
+    padding: 11mm 9mm;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+    position: relative;
+    background: #ffffff;
+  }
+
+  /* Back panel is rotated so it reads correctly when the tent is folded */
+  .panel-back { transform: rotate(180deg); }
+
+  /* Fold indicator — screen only */
+  .fold-line {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 0;
+    height: 100%;
+    border-left: 1px dashed rgba(148, 163, 184, .9);
+    z-index: 10;
+    pointer-events: none;
+  }
+  .fold-label {
+    position: absolute;
+    top: 4mm;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 7pt;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: #94a3b8;
+    background: #fff;
+    padding: 1mm 2mm;
+    border-radius: 1mm;
+    z-index: 11;
+  }
+
+  /* ── Brand row ── */
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 2.5mm;
+    font-size: 10pt;
+    font-weight: 800;
+    letter-spacing: -.01em;
+    color: var(--ink);
+  }
+  .brand-mark {
+    width: 8mm;
+    height: 8mm;
+    border-radius: 2.2mm;
+    background: var(--amber);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9pt;
+    line-height: 1;
+    color: #fff;
+  }
+
+  /* ── Headline ── */
+  .headline {
+    font-size: 21pt;
+    line-height: 1.08;
+    font-weight: 900;
+    letter-spacing: -.025em;
+    margin: 0;
+    color: var(--ink);
+  }
+  .headline .accent { color: var(--amber-dark); }
+  .subhead {
+    font-size: 8.5pt;
+    line-height: 1.35;
+    color: #475569;
+    font-weight: 500;
+    margin: 2.5mm 0 0;
+    max-width: 72mm;
+  }
+
+  /* ── QR block ── */
+  .qr-frame {
+    position: relative;
+    padding: 3mm;
+    background: #fff;
+    border: 0.8mm solid var(--ink);
+    border-radius: 3mm;
+    box-shadow: 0 0 0 1.6mm #fde68a;
+  }
+  .qr-frame::before,
+  .qr-frame::after {
+    content: '';
+    position: absolute;
+    width: 7mm;
+    height: 7mm;
+    border: 1.1mm solid var(--amber);
+    border-radius: 1mm;
+  }
+  .qr-frame::before { top: -3.6mm; left: -3.6mm; border-right: 0; border-bottom: 0; }
+  .qr-frame::after  { bottom: -3.6mm; right: -3.6mm; border-left: 0; border-top: 0; }
+
+  .qr-inner {
+    width: 38mm;
+    height: 38mm;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+  }
+  /* QRCode.js injects canvas + img — make them fill the box crisply */
+  .qr-inner canvas,
+  .qr-inner img {
+    width: 38mm !important;
+    height: 38mm !important;
+    display: block;
+    image-rendering: pixelated;
+  }
+
+  .scan-hint {
+    font-size: 8pt;
+    font-weight: 700;
+    letter-spacing: .02em;
+    color: #334155;
+    margin: 0;
+  }
+  .scan-hint span { color: var(--amber-dark); }
+
+  /* ── Footer ── */
+  .stars {
+    display: flex;
+    gap: 1.2mm;
+    font-size: 12pt;
+    line-height: 1;
+    color: var(--amber);
+  }
+  .footnote {
+    font-size: 6.8pt;
+    line-height: 1.4;
+    color: #94a3b8;
+    font-weight: 600;
+    letter-spacing: .02em;
+    margin: 0;
+  }
+  .footnote strong { color: #64748b; }
+
+  .divider {
+    width: 14mm;
+    height: 0.7mm;
+    border-radius: 999px;
+    background: var(--amber);
+    opacity: .85;
+  }
+
+  /* ── Toolbar (screen only) ── */
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+  }
+  .btn-print {
+    appearance: none;
+    border: 0;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 26px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: .01em;
+    color: #fff;
+    background: var(--ink);
+    box-shadow: 0 10px 24px -8px rgba(15, 23, 42, .6);
+    transition: transform .12s ease, background .12s ease;
+  }
+  .btn-print:hover { background: #1e293b; }
+  .btn-print:active { transform: scale(.97); }
+  .btn-print:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
+  .btn-print svg { width: 17px; height: 17px; }
+
+  .meta-note {
+    text-align: center;
+    font-size: 11.5px;
+    color: #64748b;
+    line-height: 1.6;
+    max-width: 460px;
+  }
+  .meta-note code {
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    padding: 1px 5px;
+    font-size: 11px;
+    color: #0f172a;
+  }
+
+  /* ── PRINT ── */
+  @page {
+    size: A5 landscape;
+    margin: 0;
+  }
+
+  @media print {
+    html, body {
+      margin: 0 !important;
+      padding: 0 !important;
+      background: #fff !important;
+      width: 210mm;
+      height: 148mm;
+    }
+    .screen-shell {
+      padding: 0 !important;
+      gap: 0 !important;
+      min-height: 0 !important;
+      background: #fff !important;
+      display: block !important;
+    }
+    .no-print { display: none !important; }
+    .poster {
+      width: 210mm;
+      height: 148mm;
+      margin: 0;
+      border-radius: 0;
+      box-shadow: none;
+      overflow: hidden;
+      page-break-after: avoid;
+      page-break-inside: avoid;
+    }
+    .fold-line, .fold-label { display: none !important; }
+    * {
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+      color-adjust: exact !important;
+    }
+  }
+</style>
+</head>
+
+<body class="bg-slate-200">
+<div class="screen-shell">
+
+  <!-- ────────── HEADER HINT + PRINT BUTTON (screen only) ────────── -->
+  <div class="no-print text-center">
+    <p class="screen-hint mb-1">Printable A5 table tent · fold at the dashed line</p>
+  </div>
+
+  <div class="toolbar no-print">
+    <button class="btn-print" id="printBtn" type="button" aria-label="Print Poster">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M6 9V2h12v7" />
+        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+        <path d="M6 14h12v8H6z" />
+      </svg>
+      Print Poster
+    </button>
+  </div>
+
+  <!-- ────────── THE POSTER ────────── -->
+  <div class="poster" id="poster">
+    <div class="fold-line" aria-hidden="true"></div>
+    <div class="fold-label" aria-hidden="true">fold</div>
+
+    <!-- ═══ FRONT PANEL ═══ -->
+    <section class="panel panel-front" aria-label="Poster front">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">★</span>
+        <span>Smart Pursuit</span>
+      </div>
+
+      <div>
+        <h1 class="headline">
+          Loved Your Visit?<br />
+          <span class="accent">Rate Us in 15 Seconds!</span>
+        </h1>
+        <p class="subhead">Scan the code below with your phone camera. Tell us how we did — it takes less time than unlocking your car.</p>
+      </div>
+
+      <div class="qr-frame">
+        <div class="qr-inner" id="qrFront" role="img" aria-label="QR code linking to the review page"></div>
+      </div>
+
+      <div>
+        <p class="scan-hint">📱 <span>Point your camera at the code</span></p>
+        <div class="stars" aria-label="Five stars" style="justify-content:center; margin-top:2mm;">★★★★★</div>
+      </div>
+
+      <div class="divider" aria-hidden="true"></div>
+
+      <p class="footnote"><strong>4–5 stars</strong> → Google review &nbsp;·&nbsp; <strong>1–3 stars</strong> → private, never public</p>
+    </section>
+
+    <!-- ═══ BACK PANEL (rotated 180° for the tent) ═══ -->
+    <section class="panel panel-back" aria-label="Poster back">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">★</span>
+        <span>Smart Pursuit</span>
+      </div>
+
+      <div>
+        <h1 class="headline">
+          Loved Your Visit?<br />
+          <span class="accent">Rate Us in 15 Seconds!</span>
+        </h1>
+        <p class="subhead">Scan the code below with your phone camera. Tell us how we did — it takes less time than unlocking your car.</p>
+      </div>
+
+      <div class="qr-frame">
+        <div class="qr-inner" id="qrBack" role="img" aria-label="QR code linking to the review page"></div>
+      </div>
+
+      <div>
+        <p class="scan-hint">📱 <span>Point your camera at the code</span></p>
+        <div class="stars" aria-label="Five stars" style="justify-content:center; margin-top:2mm;">★★★★★</div>
+      </div>
+
+      <div class="divider" aria-hidden="true"></div>
+
+      <p class="footnote"><strong>4–5 stars</strong> → Google review &nbsp;·&nbsp; <strong>1–3 stars</strong> → private, never public</p>
+    </section>
+  </div>
+
+  <!-- ────────── FOOTNOTE (screen only) ────────── -->
+  <p class="meta-note no-print">
+    Prints on <strong>A5 landscape</strong> with zero margins for an exact table tent.
+    In the print dialog pick <em>A5</em> (or “Scale 100%”) and enable <em>Background graphics</em>.
+    QR target is set at the top of the script — change <code>QR_TARGET</code> to your live review page.
+  </p>
+</div>
+
+<script>
+  /* ══════════════════════════════════════════════════════════
+     CONFIG
+     ══════════════════════════════════════════════════════════ */
+  const QR_TARGET = 'https://github.io';
+
+  /* ── Generate the QR code into BOTH panels ── */
+  function renderQR(containerId) {
+    const el = document.getElementById(containerId);
+    if (!el) return;
+    el.innerHTML = '';
+    new QRCode(el, {
+      text: QR_TARGET,
+      width: 512,          // high-res for crisp print
+      height: 512,
+      colorDark: '#0f172a',
+      colorLight: '#ffffff',
+      correctLevel: QRCode.CorrectLevel.H,
+    });
+  }
+
+  try {
+    if (typeof QRCode === 'undefined') throw new Error('QRCode.js failed to load');
+    renderQR('qrFront');
+    renderQR('qrBack');
+  } catch (err) {
+    console.error(err);
+    ['qrFront', 'qrBack'].forEach(function (id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.innerHTML =
+          '<p style="font-size:8pt;color:#b91c1c;padding:2mm;text-align:center;line-height:1.3;">' +
+          'QR could not load.<br />Check your connection.</p>';
+      }
+    });
+  }
+
+  /* ── Print button ── */
+  document.getElementById('printBtn').addEventListener('click', function () {
+    window.print();
+  });
+
+  /* ⌘/Ctrl + P already works, but keep the button in sync */
+  window.addEventListener('beforeprint', function () {
+    document.body.classList.add('printing');
+  });
+</script>
+</body>
+</html>

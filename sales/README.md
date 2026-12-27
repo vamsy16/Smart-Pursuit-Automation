@@ -1,7 +1,8 @@
 # Sales Deck — Google Review Engine
 
 The 8-slide executive pitch deck used in face-to-face sales conversations with local
-business owners (clinics, salons, auto repair, hostels, restaurants).
+and service businesses of any industry — no niche lists, no city references, so the same
+deck works for every prospect.
 
 | File | What it is |
 |---|---|
@@ -31,7 +32,7 @@ so the two stay aligned.
 5. **Why Business Owners Love It** — before/after comparison table
 6. **Real ROI Math** — 15–25 reviews → top 3 Maps pack → 5–15 extra walk-ins → ₹25,000–₹1,00,000+ a month
 7. **Simple, Transparent Packages** — Starter ₹14,999 / $299 (one-time, was ₹24,999) · Pro ₹19,999 / $399 setup + ₹2,499/mo
-8. **Zero-Risk 7-Day Free Pilot** — Day 1 / Days 2–7 / Day 7 + contact block
+8. **Experience It Live at Your Front Desk — 7-Day Free Pilot** — Day 1: 15-min custom setup → Days 2–7: test live with your customers → Day 7: keep it forever for a one-time ₹14,999 ($299)
 
 ## Design system
 
@@ -53,4 +54,8 @@ wraps inside its box instead of colliding with the next element.
 - Slides 1–8 are ordered as a sales arc: hook → pain → mechanism → proof → offer → close.
 - Slide 7 leads with **Starter** (one payment, no recurring cost); Pro is the upsell for owners
   who want zero involvement.
-- Slide 8 ends on the 7-day pilot: no contract, pay only if the reviews move.
+- Slide 8 ends on the 7-day pilot: we brand the portal, QR standee and review engine there and then,
+  the owner tests it with real customers for a week, and pays the one-time ₹14,999 ($299) only after
+  the team has seen it run.
+- Contact block is deliberately location-free (`Vamsi · Smart Pursuit Automation · Live Demo & Custom Setup`)
+  so the deck can be presented anywhere.

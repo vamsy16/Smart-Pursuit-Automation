@@ -356,6 +356,10 @@ function doGet(e) {
   const params = (e && e.parameter) || {};
   const action = String(params.action || '').trim();
 
+  if (params.star_rating || params.rating) {
+    return doPost(e);
+  }
+
   try {
     if (action === 'dashboard') {
       if (!isValidPin_(params.pin)) return unauthorized_();

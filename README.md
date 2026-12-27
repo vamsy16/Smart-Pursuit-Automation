@@ -1,6 +1,6 @@
 # Smart-Pursuit-Automation
 
-Automation tools for Smart Pursuit — Google Sheets + Apps Script + static pages.
+Automation tools for Pydimamba Reading Hall — Google Sheets + Apps Script + static pages.
 
 ## Automated Google Review & Reputation Engine
 

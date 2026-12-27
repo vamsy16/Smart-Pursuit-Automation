@@ -661,7 +661,7 @@ function updateCustomerRating_(ss, email, starRating) {
   const emails = sheet.getRange(2, CONFIG.COL.EMAIL, lastRow - 1, 1).getValues();
   const target = email.toLowerCase();
 
-  for (let i = 0; i < emails.length; i++) {
+  for (let i = emails.length - 1; i >= 0; i--) {
     if (String(emails[i][0] || '').trim().toLowerCase() === target) {
       const rowNum = i + 2;
       sheet.getRange(rowNum, CONFIG.COL.RATING_CLICKED).setValue(starRating);
@@ -672,6 +672,7 @@ function updateCustomerRating_(ss, email, starRating) {
     }
   }
 }
+
 
 /** Emails the owner an instant alert for 1–3 star feedback. */
 function alertOwner_(customerName, email, starRating, feedbackMessage) {
